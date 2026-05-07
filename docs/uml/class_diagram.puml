@@ -1,0 +1,44 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+
+abstract class BmrStrategy {
+  +calculateBmr(weightKg: double, heightCm: double, age: int): double
+}
+
+class MaleBmrStrategy {
+  +calculateBmr(weightKg: double, heightCm: double, age: int): double
+}
+
+class FemaleBmrStrategy {
+  +calculateBmr(weightKg: double, heightCm: double, age: int): double
+}
+
+class MacroCalculatorService {
+  +calculate(isMale: bool, weightKg: double, heightCm: double, age: int, goalId: String): MacroResult
+}
+
+class MacroResult {
+  +tdee: double
+  +protein: double
+  +carbs: double
+  +fat: double
+}
+
+class UserProfile {
+  -_heightCm: double
+  -_weightKg: double
+  -_age: int
+  -_isMale: bool
+  +heightCm: double
+  +weightKg: double
+  +age: int
+  +isMale: bool
+}
+
+BmrStrategy <|-- MaleBmrStrategy
+BmrStrategy <|-- FemaleBmrStrategy
+MacroCalculatorService --> BmrStrategy
+MacroCalculatorService --> MacroResult
+@enduml
