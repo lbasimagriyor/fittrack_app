@@ -21,6 +21,7 @@ Uygulama, ders kapsamındaki yazılım geliştirme kriterlerine uygun şekilde O
 - `lib/src/services/`: İş kuralları ve hesaplama servisleri
 
 ## Kurulum ve Çalıştırma
+"uygulamayı direkt olarak main.dart ile çalıştırmanız gerekmektedir hepsi birbirine ve main darta bağlıdır."
 1. Projeyi klonlayın:
    `git clone <repo-url>`
 2. Proje klasörüne girin:
